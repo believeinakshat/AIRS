@@ -1,0 +1,77 @@
+{
+  "dataset": {
+    "name": "UNSW-NB15",
+    "train_rows": 82332,
+    "test_rows": 175341
+  },
+  "settings": {
+    "n_estimators": 293,
+    "max_depth": 28,
+    "min_samples_split": 9,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "trials": 15,
+  "accuracy": 0.9005765907574383,
+  "precision": 0.9861930115837484,
+  "recall": 0.8660477120185016,
+  "f1": 0.9222237589396055,
+  "roc_auc": 0.9766340109434309,
+  "false_alarm_rate": 0.025839285714285714,
+  "confusion": {
+    "normal_ok": 54553,
+    "false_alarms": 1447,
+    "missed": 15986,
+    "caught": 103355
+  },
+  "attack_types": {
+    "Analysis": {
+      "detected": 0.7415,
+      "connections": 2000
+    },
+    "Backdoor": {
+      "detected": 0.9845360824742269,
+      "connections": 1746
+    },
+    "DoS": {
+      "detected": 0.9756196999347684,
+      "connections": 12264
+    },
+    "Exploits": {
+      "detected": 0.9611295780552811,
+      "connections": 33393
+    },
+    "Fuzzers": {
+      "detected": 0.26622305323361195,
+      "connections": 18184
+    },
+    "Generic": {
+      "detected": 0.9988,
+      "connections": 40000
+    },
+    "Reconnaissance": {
+      "detected": 0.9727385377942999,
+      "connections": 10491
+    },
+    "Shellcode": {
+      "detected": 0.8578993821712269,
+      "connections": 1133
+    },
+    "Worms": {
+      "detected": 0.9461538461538461,
+      "connections": 130
+    }
+  },
+  "importances": {
+    "proto": 0.036520644719789525,
+    "sbytes": 0.17776316798974257,
+    "dbytes": 0.14610825259776405,
+    "spkts": 0.062221910666717464,
+    "dpkts": 0.0986733203731651,
+    "ackdat": 0.13165874793419946,
+    "ct_dst_ltm": 0.06212150022561073,
+    "ct_dst_sport_ltm": 0.14540739245962195,
+    "ct_dst_src_ltm": 0.13193875782565012,
+    "ct_flw_http_mthd": 0.007586305207738951
+  }
+}
