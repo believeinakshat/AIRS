@@ -77,6 +77,7 @@ python -m pytest                                          # quick tests, no data
 | `airs/export.py` | Copies the dashboard and its saved results into a website |
 | `reports/` | Test results for both versions |
 | `research/` | The original notebooks, unchanged |
+| `docs/` | The logo |
 | `tests/` | Quick tests on made-up traffic |
 
 The [playable copy on my portfolio](https://believeinakshat.vercel.app/#project-airs) is made with `airs.export`. Change the files here, then export again.
