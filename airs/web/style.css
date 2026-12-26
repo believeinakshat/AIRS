@@ -160,3 +160,13 @@ html:not(.in-card) .how { display: none; }
   .in-card .calls button { min-height: 46px; }
   .in-card .arena { padding-block: 10px 14px; } .in-card .globe-spot { margin: 10px 58px; } .in-card #g-live { min-height: 0; } .in-card #g-live #g-say { min-height: 24px; margin: 4px 0; font-size: 17px; }
 }
+
+/* The "believe in Akshat" logo: a button back to the portfolio beside the AIRS name, and faint inside the globe */
+.globe-spot { z-index: 1; } /* keeps the logo above the globe on phones, where the order changes */
+.brands { display: flex; align-items: center; gap: 20px; }
+.handle { --sun: var(--attack); flex: none; width: 76px; height: 76px; padding: 9px; color: var(--text); background: var(--raised); border: 1px solid var(--line); clip-path: var(--cut); transition: background-color .15s, border-color .15s; }
+.handle svg { display: block; width: 100%; height: 100%; transition: transform .1s; }
+.handle:hover { border-color: var(--safe); background: var(--line); } .handle:active svg { transform: scale(.93); } .handle:focus-visible { outline-offset: -4px; }
+.watermark { --sun: var(--attack); position: absolute; inset: 0; margin: auto; width: 150px; height: 150px; opacity: .16; pointer-events: none; }
+@media (max-width: 760px) { .brands { gap: 14px; } .handle { width: 62px; height: 62px; padding: 7px; } .watermark { width: 110px; height: 110px; } }
+.in-card .watermark { inset: 0 16px auto auto; margin: 0; width: 48px; height: 48px; opacity: .45; }
