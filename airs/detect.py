@@ -8,19 +8,33 @@ from pathlib import Path
 
 import pandas as pd
 
-from airs.model import MODEL_PATH, features, load
+from airs.model import COLUMNS, MODEL_PATH, inputs, load, versioned
 
 ALERTS_PATH = Path("reports/alerts.csv")
+CHECKED_PATH = Path("reports/checked.csv")
 ATTACK = 1
+
+
+def assess(model, df: pd.DataFrame) -> pd.DataFrame:
+    """Add the model's confidence that each connection is an attack."""
+    if df.empty:
+        return df.assign(confidence=pd.Series(dtype=float))
+    column = list(model.classes_).index(ATTACK)
+    return df.assign(confidence=model.predict_proba(inputs(model, df))[:, column])
 
 
 def detect(model, df: pd.DataFrame, threshold: float = 0.5) -> pd.DataFrame:
     """Return the connections that look like attacks, with the model's confidence."""
-    if df.empty:
-        return df.assign(confidence=pd.Series(dtype=float))
-    column = list(model.classes_).index(ATTACK)
-    confidence = model.predict_proba(features(df))[:, column]
-    return df.assign(confidence=confidence)[confidence >= threshold]
+    checked = assess(model, df)
+    return checked[checked["confidence"] >= threshold]
+
+
+def save_checked(checked: pd.DataFrame, path: Path = CHECKED_PATH, columns: list[str] = COLUMNS[1]) -> None:
+    """Keep every checked connection, so the dashboard can replay them."""
+    keep = ["srcip", "simulated_address", *columns, "confidence", "label", "attack_cat"]
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    checked[[name for name in keep if name in checked]].to_csv(path, index=False)
 
 
 def with_addresses(df: pd.DataFrame) -> pd.DataFrame:
@@ -48,12 +62,14 @@ def main() -> None:
     parser.add_argument("input", type=Path, help="CSV file of connections to check")
     parser.add_argument("--limit", type=int, default=1000, help="how many random rows to check")
     parser.add_argument("--threshold", type=float, default=0.5, help="confidence needed to raise an alert")
-    parser.add_argument("--model", type=Path, default=MODEL_PATH)
+    parser.add_argument("--version", type=int, choices=[1, 2], default=1, help="which model to use")
     args = parser.parse_args()
 
     traffic = pd.read_csv(args.input)
     traffic = with_addresses(traffic.sample(min(args.limit, len(traffic)), random_state=0))
-    alerts = detect(load(args.model), traffic, args.threshold)
+    checked = assess(load(versioned(MODEL_PATH, args.version)), traffic)
+    save_checked(checked, versioned(CHECKED_PATH, args.version), COLUMNS[args.version])
+    alerts = checked[checked["confidence"] >= args.threshold]
     blocked = respond(alerts)
     print(f"Checked {len(traffic)} connections: {len(alerts)} flagged as attacks")
     if "label" in traffic:

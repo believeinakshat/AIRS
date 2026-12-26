@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -4 396 128" role="img" aria-label="AIRS">
+  <g transform="skewX(-12)" fill="#ffffff">
+    <path fill-rule="evenodd" d="M40 0H78V100H56V76H25L-30 122ZM56 22V58H35Z"/>
+    <path d="M90 38L112 30V100H90Z"/>
+    <path fill="#ff184c" d="M90 0H112V20L90 28Z"/>
+    <path fill-rule="evenodd" d="M124 0H176L188 12V46L176 58H170L198 100H171L148 62H146V100H124ZM146 18V42H168V18Z"/>
+    <path d="M208 12L220 0H350L276 20H230V40H262L272 50V88L260 100H204L218 80H250V60H218L208 50Z"/>
+  </g>
+</svg>

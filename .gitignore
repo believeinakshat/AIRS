@@ -2,6 +2,7 @@
 data/
 models/
 reports/alerts.csv
+reports/checked*.csv
 
 __pycache__/
 .pytest_cache/

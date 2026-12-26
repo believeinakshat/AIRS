@@ -73,5 +73,349 @@
     "ct_dst_sport_ltm": 0.14540739245962195,
     "ct_dst_src_ltm": 0.13193875782565012,
     "ct_flw_http_mthd": 0.007586305207738951
-  }
+  },
+  "typical": {
+    "sbytes": {
+      "normal": 974.0,
+      "attack": 200.0
+    },
+    "dbytes": {
+      "normal": 354.0,
+      "attack": 0.0
+    },
+    "spkts": {
+      "normal": 10.0,
+      "attack": 2.0
+    },
+    "dpkts": {
+      "normal": 8.0,
+      "attack": 0.0
+    },
+    "ackdat": {
+      "normal": 0.000146,
+      "attack": 0.0
+    },
+    "ct_dst_ltm": {
+      "normal": 2.0,
+      "attack": 3.0
+    },
+    "ct_dst_sport_ltm": {
+      "normal": 1.0,
+      "attack": 2.0
+    },
+    "ct_dst_src_ltm": {
+      "normal": 2.0,
+      "attack": 4.0
+    },
+    "ct_flw_http_mthd": {
+      "normal": 0.0,
+      "attack": 0.0
+    }
+  },
+  "trade_off": [
+    {
+      "percent": 5,
+      "caught": 114363,
+      "false_alarms": 12640,
+      "types": {
+        "Analysis": 1704,
+        "Backdoor": 1745,
+        "DoS": 12244,
+        "Exploits": 33247,
+        "Fuzzers": 13703,
+        "Generic": 39995,
+        "Reconnaissance": 10476,
+        "Shellcode": 1120,
+        "Worms": 129
+      }
+    },
+    {
+      "percent": 10,
+      "caught": 111682,
+      "false_alarms": 9306,
+      "types": {
+        "Analysis": 1640,
+        "Backdoor": 1740,
+        "DoS": 12224,
+        "Exploits": 33134,
+        "Fuzzers": 11279,
+        "Generic": 39989,
+        "Reconnaissance": 10458,
+        "Shellcode": 1090,
+        "Worms": 128
+      }
+    },
+    {
+      "percent": 15,
+      "caught": 110079,
+      "false_alarms": 7114,
+      "types": {
+        "Analysis": 1630,
+        "Backdoor": 1739,
+        "DoS": 12200,
+        "Exploits": 33027,
+        "Fuzzers": 9892,
+        "Generic": 39987,
+        "Reconnaissance": 10407,
+        "Shellcode": 1072,
+        "Worms": 125
+      }
+    },
+    {
+      "percent": 20,
+      "caught": 108793,
+      "false_alarms": 4263,
+      "types": {
+        "Analysis": 1612,
+        "Backdoor": 1739,
+        "DoS": 12174,
+        "Exploits": 32923,
+        "Fuzzers": 8778,
+        "Generic": 39983,
+        "Reconnaissance": 10394,
+        "Shellcode": 1065,
+        "Worms": 125
+      }
+    },
+    {
+      "percent": 25,
+      "caught": 107673,
+      "false_alarms": 3010,
+      "types": {
+        "Analysis": 1586,
+        "Backdoor": 1735,
+        "DoS": 12138,
+        "Exploits": 32795,
+        "Fuzzers": 7891,
+        "Generic": 39977,
+        "Reconnaissance": 10372,
+        "Shellcode": 1055,
+        "Worms": 124
+      }
+    },
+    {
+      "percent": 30,
+      "caught": 106658,
+      "false_alarms": 2549,
+      "types": {
+        "Analysis": 1547,
+        "Backdoor": 1735,
+        "DoS": 12114,
+        "Exploits": 32668,
+        "Fuzzers": 7093,
+        "Generic": 39975,
+        "Reconnaissance": 10355,
+        "Shellcode": 1047,
+        "Worms": 124
+      }
+    },
+    {
+      "percent": 35,
+      "caught": 105855,
+      "false_alarms": 2198,
+      "types": {
+        "Analysis": 1508,
+        "Backdoor": 1733,
+        "DoS": 12092,
+        "Exploits": 32563,
+        "Fuzzers": 6491,
+        "Generic": 39971,
+        "Reconnaissance": 10331,
+        "Shellcode": 1043,
+        "Worms": 123
+      }
+    },
+    {
+      "percent": 40,
+      "caught": 104955,
+      "false_alarms": 1882,
+      "types": {
+        "Analysis": 1500,
+        "Backdoor": 1726,
+        "DoS": 12040,
+        "Exploits": 32424,
+        "Fuzzers": 5846,
+        "Generic": 39963,
+        "Reconnaissance": 10310,
+        "Shellcode": 1023,
+        "Worms": 123
+      }
+    },
+    {
+      "percent": 45,
+      "caught": 104113,
+      "false_alarms": 1656,
+      "types": {
+        "Analysis": 1496,
+        "Backdoor": 1722,
+        "DoS": 11993,
+        "Exploits": 32241,
+        "Fuzzers": 5298,
+        "Generic": 39962,
+        "Reconnaissance": 10275,
+        "Shellcode": 1003,
+        "Worms": 123
+      }
+    },
+    {
+      "percent": 50,
+      "caught": 103355,
+      "false_alarms": 1447,
+      "types": {
+        "Analysis": 1483,
+        "Backdoor": 1719,
+        "DoS": 11965,
+        "Exploits": 32095,
+        "Fuzzers": 4841,
+        "Generic": 39952,
+        "Reconnaissance": 10205,
+        "Shellcode": 972,
+        "Worms": 123
+      }
+    },
+    {
+      "percent": 55,
+      "caught": 102467,
+      "false_alarms": 1253,
+      "types": {
+        "Analysis": 1459,
+        "Backdoor": 1710,
+        "DoS": 11917,
+        "Exploits": 31905,
+        "Fuzzers": 4291,
+        "Generic": 39950,
+        "Reconnaissance": 10163,
+        "Shellcode": 949,
+        "Worms": 123
+      }
+    },
+    {
+      "percent": 60,
+      "caught": 101629,
+      "false_alarms": 1077,
+      "types": {
+        "Analysis": 1455,
+        "Backdoor": 1703,
+        "DoS": 11852,
+        "Exploits": 31654,
+        "Fuzzers": 3891,
+        "Generic": 39941,
+        "Reconnaissance": 10090,
+        "Shellcode": 921,
+        "Worms": 122
+      }
+    },
+    {
+      "percent": 65,
+      "caught": 100715,
+      "false_alarms": 920,
+      "types": {
+        "Analysis": 1453,
+        "Backdoor": 1687,
+        "DoS": 11759,
+        "Exploits": 31376,
+        "Fuzzers": 3524,
+        "Generic": 39933,
+        "Reconnaissance": 9979,
+        "Shellcode": 887,
+        "Worms": 117
+      }
+    },
+    {
+      "percent": 70,
+      "caught": 99785,
+      "false_alarms": 774,
+      "types": {
+        "Analysis": 1442,
+        "Backdoor": 1671,
+        "DoS": 11631,
+        "Exploits": 31036,
+        "Fuzzers": 3233,
+        "Generic": 39914,
+        "Reconnaissance": 9903,
+        "Shellcode": 844,
+        "Worms": 111
+      }
+    },
+    {
+      "percent": 75,
+      "caught": 98676,
+      "false_alarms": 669,
+      "types": {
+        "Analysis": 1432,
+        "Backdoor": 1656,
+        "DoS": 11498,
+        "Exploits": 30645,
+        "Fuzzers": 2895,
+        "Generic": 39867,
+        "Reconnaissance": 9805,
+        "Shellcode": 769,
+        "Worms": 109
+      }
+    },
+    {
+      "percent": 80,
+      "caught": 97334,
+      "false_alarms": 446,
+      "types": {
+        "Analysis": 1417,
+        "Backdoor": 1637,
+        "DoS": 11289,
+        "Exploits": 30087,
+        "Fuzzers": 2552,
+        "Generic": 39846,
+        "Reconnaissance": 9713,
+        "Shellcode": 685,
+        "Worms": 108
+      }
+    },
+    {
+      "percent": 85,
+      "caught": 95121,
+      "false_alarms": 337,
+      "types": {
+        "Analysis": 1383,
+        "Backdoor": 1592,
+        "DoS": 10898,
+        "Exploits": 29152,
+        "Fuzzers": 2118,
+        "Generic": 39784,
+        "Reconnaissance": 9542,
+        "Shellcode": 555,
+        "Worms": 97
+      }
+    },
+    {
+      "percent": 90,
+      "caught": 92576,
+      "false_alarms": 184,
+      "types": {
+        "Analysis": 1347,
+        "Backdoor": 1526,
+        "DoS": 10414,
+        "Exploits": 27886,
+        "Fuzzers": 1845,
+        "Generic": 39705,
+        "Reconnaissance": 9367,
+        "Shellcode": 394,
+        "Worms": 92
+      }
+    },
+    {
+      "percent": 95,
+      "caught": 88111,
+      "false_alarms": 87,
+      "types": {
+        "Analysis": 1291,
+        "Backdoor": 1403,
+        "DoS": 9651,
+        "Exploits": 25774,
+        "Fuzzers": 1490,
+        "Generic": 39545,
+        "Reconnaissance": 8723,
+        "Shellcode": 150,
+        "Worms": 84
+      }
+    }
+  ]
 }
