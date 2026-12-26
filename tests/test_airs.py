@@ -160,7 +160,7 @@ def test_exported_site_is_complete(tmp_path):
     names = export(tmp_path / "site", "/airs/", "/#project", results)
     assert {path.name for path in (tmp_path / "site").iterdir()} == set(names)
     page = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
-    assert '<base href="/airs/">' in page and 'href="/#project"' in page and "airs.export adds" not in page
+    assert '<base href="/airs/">' in page and page.count('href="/#project"') == 2 and "airs.export adds" not in page
     assert json.loads((tmp_path / "site" / "data.json").read_text()) == json.loads(results)
     with pytest.raises(ValueError, match="airs.train"):
         export(tmp_path / "empty", "/", "/", json.dumps({"1": {"report": None, "run": None}}))
