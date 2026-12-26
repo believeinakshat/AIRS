@@ -130,3 +130,33 @@ html { overflow-x: clip; scroll-padding-top: 90px; } /* the shake must not add a
 .look, .in-round .plain { display: none; } .in-round .look { display: block; } .in-round .globe-spot { touch-action: none; } .in-round { user-select: none; }
 @media (min-width: 1001px) { .stadium { grid-template-columns: minmax(0, 1fr) 56%; } .stadium .globe-spot { height: 400px; } }
 @media (max-width: 760px) { #g-clues:has(.compare > b) + .key { display: none; } }
+
+/* Only on an exported copy: the link back and the dataset credit */
+.home { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin: 0 0 16px; font-size: 15px; }
+.home .credit { color: inherit; font-weight: 400; }
+.home > a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+
+/* The game on its own, for a small frame on another page (index.html?card) */
+html:not(.in-card) .how { display: none; }
+.in-card body { height: 100vh; padding: 0; overflow: hidden; }
+.in-card :is(.home, header, #game, #dock, .scene .caption, #g-tour, #g-clues, .key, .band > i) { display: none !important; }
+.in-card main { display: flex; flex-direction: column; height: 100%; }
+.in-card .band { order: -1; min-height: 0; margin: 0; padding: 10px 18px; clip-path: none; }
+.in-card #hud { flex: 1; flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
+.in-card .counts div { gap: 6px; } .in-card .counts strong { font-size: 28px; } .in-card .counts span { font-size: 14px; }
+.in-card .pips i { width: 8px; height: 18px; }
+.in-card .scene { flex: 1; min-height: 0; margin: 0; padding: 0; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); align-items: stretch; }
+.in-card .globe-spot { order: -1; height: auto; margin: 14px 0; }
+.in-card #globe { height: 100%; -webkit-mask-image: none; mask-image: none; }
+.in-card .arena { min-height: 0; padding: 14px 18px 18px; background: var(--panel); border-top: 1px solid var(--line); }
+.in-card .arena h2 { font-size: 28px; } .in-card #g-live h2 { font-size: 22px; } .in-card .arena p { margin: 4px 0 10px; }
+.in-card #g-live { min-height: 170px; } .in-card #g-live #g-say { margin: 6px 0; font-size: 18px; } .in-card .bar { gap: 2px 12px; }
+.in-card .tell { color: var(--muted); } .in-card .tell b { color: var(--text); font-weight: 600; }
+.in-card .duel { margin-bottom: 10px; } .in-card .duel dd { font-size: 32px; }
+@media (max-width: 420px) {
+  .in-card #g-shield-text { display: none; } .in-card .band, .in-card .arena { padding-inline: 14px; }
+  .in-card .calls button { padding: 0 8px; } .in-card kbd { display: none; }
+  .in-card .counts div { flex-direction: column; align-items: flex-start; gap: 0; } .in-card .counts strong { font-size: 24px; line-height: 1; } .in-card .counts span { font-size: 13px; white-space: nowrap; } .in-card #hud div:has(.pips) { align-self: center; }
+  .in-card .calls button { min-height: 46px; }
+  .in-card .arena { padding-block: 10px 14px; } .in-card .globe-spot { margin: 10px 58px; } .in-card #g-live { min-height: 0; } .in-card #g-live #g-say { min-height: 24px; margin: 4px 0; font-size: 17px; }
+}

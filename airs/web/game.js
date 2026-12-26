@@ -8,6 +8,10 @@ const Game = (() => {
   const WAVES = [{ until: 6, seconds: 15 }, { until: 13, seconds: 12 }, { until: ROUND, seconds: 9 }];
   const RANKS = [[18, 'Cyber guardian'], [15, 'Threat hunter'], [11, 'Analyst'], [0, 'Trainee']];
 
+  // In a small frame (index.html?card) there are no clue bars: players judge by how the connection looks.
+  const card = document.documentElement.classList.contains('in-card');
+  const looksBad = (row) => !row.dbytes || row.ct_dst_src_ltm >= 8;
+
   let phase = 'idle'; // idle, live, shown, paused, over
   let deck = [];
   let at = 0;
@@ -71,7 +75,7 @@ const Game = (() => {
 
   /** Three clear examples: AIRS is right about them and most of their clues agree. */
   function examples() {
-    const clear = (i, label) => run[i].label === label && flagged(i) === (label === 1)
+    const clear = (i, label) => run[i].label === label && flagged(i) === (label === 1) && (!card || looksBad(run[i]) === (label === 1))
       && clueRows(run[i], 4, true).filter((item) => item.dataset.like === (label ? 'attack' : 'normal')).length >= 3;
     const all = shuffle(run.map((_, i) => i));
     const pick = (label, most) => { const found = []; for (const i of all) { if (found.length === most) break; if (clear(i, label)) found.push(i); } return found; };
@@ -139,7 +143,7 @@ const Game = (() => {
     Arena.meet({ sent: row.sbytes, received: row.dbytes, repeats: row.ct_dst_src_ltm, timed: timed(), practice });
     if (timed() && (at === 0 || WAVES.some((item) => item.until === at))) Arena.banner(`Wave ${wave() + 1}: ${WAVES[wave()].seconds} seconds each`);
     $('g-title').textContent = `${practice ? 'Practice' : 'Connection'} ${at + 1} of ${deck.length}`;
-    $('g-wave').textContent = `Protocol ${row.proto}. ${practice ? 'Closer to blue or red?' : `${mine()} right, goal ${goal()}`}`;
+    $('g-wave').textContent = practice ? (card ? 'Drag it, or use the buttons' : `Protocol ${row.proto}. Closer to blue or red?`) : `${card ? '' : `Protocol ${row.proto}. `}${mine()} right, goal ${goal()}`;
     $('g-clues').replaceChildren(...clueRows(row, 4));
     $('g-say').textContent = '';
     $('g-say').className = '';
@@ -177,7 +181,9 @@ const Game = (() => {
     Arena.resolve(attack ? (right ? 'stop' : 'breach') : right ? 'pass' : 'false', right ? 'Right' : attack ? 'It got in' : 'False alarm');
     stage('shown');
     $('g-clues').replaceChildren(...rows);
-    $('g-say').textContent = `${right ? 'Right' : 'Not this time'}. It ${attack ? 'was an attack' : 'was normal traffic'}: ${agree} of its ${rows.length} clues look ${attack ? 'like an attack' : 'normal'}.`;
+    const why = !card ? `${agree} of its ${rows.length} clues look ${attack ? 'like an attack' : 'normal'}`
+      : !attack ? 'solid, because it got an answer' : row.dbytes ? 'many repeats between the same two computers' : 'hollow, because nothing came back';
+    $('g-say').textContent = `${right ? 'Right' : 'Not this time'}. It ${attack ? 'was an attack' : 'was normal traffic'}: ${why}.`;
     $('g-say').className = right ? 'good' : 'bad';
     beep(...(right ? [520, 880] : [260, 220]));
     $('g-calls').hidden = true;
@@ -336,6 +342,8 @@ const Game = (() => {
       $('g-sound').onclick = () => { setSound(!sound); beep(520, 660); };
       setSound(recall('sound') === 'on');
       document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+      // In a small frame, scrolling away pauses the round.
+      if (card) new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }).observe($('arena'));
       document.addEventListener('keydown', (event) => {
         if (view !== 'game' || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
         const key = event.key.toLowerCase();
