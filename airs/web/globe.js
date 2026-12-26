@@ -244,7 +244,9 @@ const Globe = (() => {
         aimX = (event.clientX - box.left) / box.width - 0.5;
         aimY = (event.clientY - box.top) / box.height - 0.5;
       });
-      new ResizeObserver(() => { layout(); wake(); }).observe(scene);
+      const sizes = new ResizeObserver(() => { layout(); wake(); });
+      sizes.observe(scene);
+      sizes.observe(spot);
       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(scene);
     },
     /** Send one connection towards the globe. */

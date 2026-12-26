@@ -625,11 +625,11 @@ function connect() {
 
 async function start() {
   try {
-    const answer = await fetch('/data.json');
+    const answer = await fetch('data.json');
     if (!answer.ok) throw new Error();
     versions = await answer.json();
   } catch {
-    $('message').textContent = 'The results could not be loaded. Check that the dashboard is still running, then reload this page.';
+    $('message').textContent = 'The results could not be loaded. Check your connection, or that the dashboard is still running, then reload this page.';
     return;
   }
   const ready = Object.keys(versions).filter((name) => versions[name].report?.trade_off);
