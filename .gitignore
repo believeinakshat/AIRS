@@ -1,0 +1,10 @@
+# Dataset and trained model: large, and created or downloaded locally
+data/
+models/
+reports/alerts.csv
+reports/checked*.csv
+
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/

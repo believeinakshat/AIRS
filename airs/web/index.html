@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIRS threat monitor</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1 class="brand"><img src="/logo.svg" alt="AIRS" width="186" height="60"><span>Threat monitor</span></h1>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-game" aria-controls="game" aria-selected="false" tabindex="-1">Play</button>
+      <button role="tab" id="tab-monitor" aria-controls="monitor" aria-selected="true">Monitor</button>
+      <button role="tab" id="tab-results" aria-controls="results" aria-selected="false" tabindex="-1">Test results</button>
+    </div>
+  </header>
+
+  <main hidden>
+    <section class="scene" aria-label="Overview">
+      <canvas id="globe" aria-hidden="true"></canvas>
+      <div class="arena" id="arena" hidden>
+        <div id="g-start">
+          <h2>Can you spot the attack?</h2>
+          <p>AIRS is an AI model that spots network attacks. Here are 20 connections from its test data. Block the bad ones.</p>
+          <div class="controls"><button id="g-go" class="main big">Start round</button><button id="g-tour" class="big">See how well it works</button></div>
+          <p id="g-goal" class="muted"></p>
+          <div class="options"><label><input type="checkbox" id="g-relaxed"> No timer</label><button id="g-sound" class="quiet" aria-pressed="false">Sound: off</button><button id="g-practise" class="quiet" hidden>Practise again</button></div>
+        </div>
+        <div id="g-live" hidden>
+          <div class="bar"><h2 id="g-title"></h2><span id="g-wave" class="muted"></span></div>
+          <div id="g-time"><i id="g-time-fill"></i></div>
+          <div id="g-clues"></div>
+          <p class="key"><span class="k-normal">Typical normal</span><span class="k-attack">Typical attack</span><span class="k-this">This one</span></p>
+          <p id="g-say" aria-live="polite"></p>
+          <div class="calls" id="g-calls"><button id="g-allow" class="allow">Allow <kbd>A</kbd></button><button id="g-block" class="stop">Block <kbd>B</kbd></button><button id="g-scan"></button><button id="g-skip" class="quiet">Skip practice</button></div>
+          <button id="g-next" class="big" hidden>Next</button>
+        </div>
+        <div id="g-paused" hidden><h2>Paused</h2><p>Your round is waiting for you.</p><button id="g-resume" class="main big">Resume</button></div>
+        <div id="g-over" hidden>
+          <h2 id="g-result"></h2>
+          <p id="g-aim"></p>
+          <p><b id="g-rank"></b><br><span id="g-record"></span></p>
+          <dl class="duel"><div><dt>You got right</dt><dd id="g-you"></dd></div><div><dt>AIRS got right</dt><dd id="g-airs"></dd></div></dl>
+          <button id="g-again" class="main big">Play again</button>
+        </div>
+      </div>
+      <div class="overview" id="settings">
+        <div class="versions" id="versions" role="group" aria-label="Model version" hidden>
+          <button data-version="1" aria-pressed="false">Version 1</button>
+          <button data-version="2" aria-pressed="false">Version 2</button>
+          <p id="version-note"></p>
+        </div>
+        <div class="slider">
+          <label for="level">How sure should AIRS be before it raises an alert? <output id="level-value" for="level">50%</output></label>
+          <input type="range" id="level" min="5" max="95" step="5" value="50">
+          <div class="ends"><span>Catch more, more false alarms</span><span>Fewer false alarms, miss more</span></div>
+          <button id="level-reset" class="quiet" hidden>Back to 50%</button>
+        </div>
+      </div>
+      <div class="globe-spot"></div>
+      <div class="caption"><p class="look">Bigger means more data sent. Dots are recent connections between the same two computers. Hollow means nothing came back.</p><p class="plain">Blue passes, red is stopped. An illustration, not real locations.</p><button id="motion" class="quiet">Pause globe</button></div>
+    </section>
+    <div class="band">
+      <div class="counts" id="counts">
+        <div><strong id="n-seen">0</strong><span>checked</span></div>
+        <div><strong id="n-flagged">0</strong><span>flagged as attacks</span></div>
+        <div><strong id="n-blocked">0</strong><span>blocked by you (simulated)</span></div>
+      </div>
+      <div class="counts" id="hud" hidden>
+        <div><strong id="g-score">0</strong><span>score</span></div>
+        <div><strong id="g-times">×1</strong><span>streak bonus</span></div>
+        <div><b class="pips" id="g-shield" aria-hidden="true"></b><span id="g-shield-text"></span></div>
+        <div><strong id="g-best">0</strong><span>best</span></div>
+      </div>
+      <p id="band-note" hidden></p>
+      <i aria-hidden="true"></i>
+    </div>
+
+    <div id="game" role="tabpanel" aria-labelledby="tab-game" hidden>
+      <section class="panel" id="g-rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">How to play</h2>
+        <ul class="rules">
+          <li><b>Read the clues.</b> The white dot is this connection. Is it closer to the blue marks (normal) or the red ones (attack)?</li>
+          <li><b>Make the call.</b> Drag it into the globe to allow it, or throw it away to block it. The buttons and the A and B keys work too. Three right in a row raises your bonus and repairs one shield segment.</li>
+          <li><b>Protect the shield.</b> Each attack you let in breaks one of five segments. Lose all five and the round is over.</li>
+          <li><b>Stuck?</b> Press S to ask AIRS, three times a round. You get fewer points, and it can be wrong. Press P to pause.</li>
+        </ul>
+      </section>
+      <section class="panel" id="g-review" aria-labelledby="review-title" hidden>
+        <h2 id="review-title">Your round, call by call</h2>
+        <table class="review"><thead><tr><th scope="col">No.</th><th scope="col">What it was</th><th scope="col">You</th><th scope="col">AIRS</th></tr></thead><tbody id="g-review-list"></tbody></table>
+      </section>
+    </div>
+
+    <div id="monitor" role="tabpanel" aria-labelledby="tab-monitor">
+      <p id="no-run" class="panel" hidden>No traffic to replay yet. Run <code>python -m airs.detect data/UNSW_NB15_<span id="no-run-file">testing</span>-set.csv<span id="no-run-flag"></span></code>, then reload this page.</p>
+      <div class="monitor" id="live">
+        <section class="panel traffic" aria-labelledby="traffic-title">
+          <div class="bar">
+            <div><h2 id="traffic-title">Every connection it checked</h2><p class="muted">Each cell is one connection. Select one to see why. This is test data played back, not live traffic.</p></div>
+            <div class="controls">
+              <button id="play" class="main">Pause</button>
+              <button id="speed" aria-pressed="false">Fast</button>
+              <button id="finish">Skip to end</button>
+              <button id="truth" aria-pressed="false">Was it right?</button>
+            </div>
+          </div>
+          <canvas id="cells" role="img" aria-label="Checked connections. Use the alerts list to open one."></canvas>
+          <div class="bar foot">
+            <ul class="legend">
+              <li><i class="safe"></i><span><b id="l-safe">0</b> <span id="w-safe">look normal</span></span></li><li><i class="attack"></i><span><b id="l-attack">0</b> <span id="w-attack">flagged</span></span></li><li id="l-blocked-item" hidden><i class="blocked"></i><span><b id="l-blocked">0</b> blocked</span></li>
+              <li class="truth" hidden><i class="missed"></i><span><b id="l-missed">0</b> attacks missed</span></li><li class="truth" hidden><i class="false"></i><span><b id="l-false">0</b> false alarms</span></li>
+            </ul>
+          </div>
+          <p id="truth-note" class="note" aria-live="polite"></p>
+        </section>
+
+        <section class="panel feed" aria-labelledby="feed-title">
+          <div class="bar"><h2 id="feed-title">Latest alerts</h2></div>
+          <ul id="alerts"></ul>
+        </section>
+
+        <section class="panel inspector" aria-labelledby="inspect-title">
+          <div class="bar"><h2 id="inspect-title">Why did AIRS flag this?</h2>
+            <div class="controls"><button id="older" aria-label="Older alert">Older</button><button id="newer" aria-label="Newer alert">Newer</button></div></div>
+          <p id="inspect-empty" class="muted">Select a cell or an alert to see why the model flagged it.</p>
+          <div id="inspect-body" hidden>
+            <p id="inspect-hint" class="muted">Here is one to start with. Select any cell to see another.</p>
+            <p id="verdict"></p>
+            <p id="source" class="muted"></p>
+            <div class="sure"><div><i id="sure-fill"></i><b id="sure-mark"></b></div><p id="sure-text"></p></div>
+            <h3>The clues that matter most</h3>
+            <p id="clue-note" class="muted"></p>
+            <div id="compare"></div>
+            <p class="key"><span class="k-normal">Typical normal</span><span class="k-attack">Typical attack</span><span class="k-this">This one</span></p>
+            <button id="block" class="main wide">Block this source</button>
+            <p class="muted small" id="block-note">Simulated. Nothing on your network changes.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="results" role="tabpanel" aria-labelledby="tab-results" hidden>
+      <section class="panel" aria-labelledby="out-title">
+        <h2 id="out-title" class="answer"></h2>
+        <div class="flows">
+          <div><h3>Out of every 100 attacks</h3><div class="hundred" id="h-attack" aria-hidden="true"></div>
+            <ul class="legend"><li><i class="attack"></i><span><b id="h-caught"></b> caught</span></li><li><i class="missed"></i><span><b id="h-missed"></b> missed</span></li></ul><p class="muted" id="attack-total"></p></div>
+          <div><h3>Out of every 100 normal connections</h3><div class="hundred" id="h-normal" aria-hidden="true"></div>
+            <ul class="legend"><li><i class="passed"></i><span><b id="h-passed"></b> let through</span></li><li><i class="false"></i><span><b id="h-false"></b> flagged by mistake</span></li></ul><p class="muted" id="normal-total"></p></div>
+        </div>
+        <dl class="scores">
+          <div><dt>Right answers</dt><dd id="s-accuracy"></dd><p>Of everything it checked. Called accuracy.</p></div>
+          <div><dt>Alerts you can trust</dt><dd id="s-precision"></dd><p>Alerts that were real attacks. Called precision.</p></div>
+          <div><dt>Attacks caught</dt><dd id="s-recall"></dd><p>Of all real attacks. Called recall.</p></div>
+          <div><dt>False alarms</dt><dd id="s-false"></dd><p>Normal traffic flagged by mistake. Lower is better.</p></div>
+        </dl>
+      </section>
+      <section class="panel" aria-labelledby="trade-title">
+        <h2 id="trade-title">What if you change the alert level?</h2>
+        <p class="muted">A low level catches more attacks but raises more false alarms. Select a point on the chart to try it.</p>
+        <div id="trade"><svg id="trade-chart" role="img" aria-label="Attacks caught and false alarms at each alert level. The same numbers are in the table below."></svg><p id="trade-tip" hidden></p></div>
+        <details><summary>See the numbers</summary><table><thead><tr><th scope="col">Alert level</th><th scope="col">Attacks caught</th><th scope="col">False alarms</th></tr></thead><tbody id="trade-rows"></tbody></table></details>
+      </section>
+      <div class="two">
+        <section class="panel" aria-labelledby="types-title"><h2 id="types-title">Which attacks does it miss?</h2><p class="muted" id="types-note"></p>
+          <ul class="legend"><li><i class="attack"></i>Caught</li><li><i class="missed"></i>Missed</li></ul><ul class="bars" id="types"></ul><button id="types-more" class="quiet"></button></section>
+        <section class="panel" aria-labelledby="looks-title"><h2 id="looks-title">What does it look at?</h2><p class="muted" id="looks-note"></p>
+          <ul class="bars" id="looks"></ul><button id="looks-more" class="quiet"></button></section>
+      </div>
+      <section class="panel" id="versus" aria-labelledby="versus-title" hidden>
+        <h2 id="versus-title">Which version is better?</h2>
+        <p id="versus-note" class="muted"></p>
+        <table id="versus-table">
+          <thead><tr><td></td><th scope="col">Version 1</th><th scope="col">Version 2</th><th scope="col">Better</th></tr></thead>
+          <tbody id="versus-rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <div id="dock" hidden><label for="level-2">Alert level <output id="level-2-value" for="level-2">50%</output></label><input type="range" id="level-2" min="5" max="95" step="5" value="50"><p id="dock-note"></p></div>
+  <p id="message" role="status">Loading results…</p>
+  <script src="/arena.js"></script>
+  <script src="/globe.js"></script>
+  <script src="/game.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
