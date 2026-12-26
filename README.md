@@ -1,3 +1,5 @@
+<img src="docs/believe-in-akshat.svg" alt="Believe in Akshat" width="96">
+
 # AIRS: Automated Incident Response System
 
 Detects network attacks with a machine learning model trained on the UNSW-NB15 dataset, logs a response for each one, and shows the results on a dashboard. There are two versions of the model, and Optuna chooses the settings for both.
