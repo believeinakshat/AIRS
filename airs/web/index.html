@@ -1,18 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>if (new URLSearchParams(location.search).has("card")) document.documentElement.classList.add("in-card");</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIRS threat monitor</title>
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta name="description" content="Play against AIRS, a machine learning model that spots network attacks, and see how well it works.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- airs.export adds the link back and the dataset credit here -->
   <header>
-    <h1 class="brand"><img src="/logo.svg" alt="AIRS" width="186" height="60"><span>Threat monitor</span></h1>
+    <h1 class="brand"><img src="logo.svg" alt="AIRS" width="186" height="60"><span>Threat monitor</span></h1>
     <div class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-game" aria-controls="game" aria-selected="false" tabindex="-1">Play</button>
       <button role="tab" id="tab-monitor" aria-controls="monitor" aria-selected="true">Monitor</button>
@@ -27,6 +30,7 @@
         <div id="g-start">
           <h2>Can you spot the attack?</h2>
           <p>AIRS is an AI model that spots network attacks. Here are 20 connections from its test data. Block the bad ones.</p>
+          <p class="how">Drag each one into the globe to allow it, or away from it to block it. The buttons work too.</p>
           <div class="controls"><button id="g-go" class="main big">Start round</button><button id="g-tour" class="big">See how well it works</button></div>
           <p id="g-goal" class="muted"></p>
           <div class="options"><label><input type="checkbox" id="g-relaxed"> No timer</label><button id="g-sound" class="quiet" aria-pressed="false">Sound: off</button><button id="g-practise" class="quiet" hidden>Practise again</button></div>
@@ -35,6 +39,7 @@
           <div class="bar"><h2 id="g-title"></h2><span id="g-wave" class="muted"></span></div>
           <div id="g-time"><i id="g-time-fill"></i></div>
           <div id="g-clues"></div>
+          <p class="how tell"><b>Hollow, or ringed by 8 dots?</b> Often an attack. <b>Solid with fewer dots?</b> Usually normal.</p>
           <p class="key"><span class="k-normal">Typical normal</span><span class="k-attack">Typical attack</span><span class="k-this">This one</span></p>
           <p id="g-say" aria-live="polite"></p>
           <div class="calls" id="g-calls"><button id="g-allow" class="allow">Allow <kbd>A</kbd></button><button id="g-block" class="stop">Block <kbd>B</kbd></button><button id="g-scan"></button><button id="g-skip" class="quiet">Skip practice</button></div>
@@ -185,9 +190,9 @@
   </main>
   <div id="dock" hidden><label for="level-2">Alert level <output id="level-2-value" for="level-2">50%</output></label><input type="range" id="level-2" min="5" max="95" step="5" value="50"><p id="dock-note"></p></div>
   <p id="message" role="status">Loading results…</p>
-  <script src="/arena.js"></script>
-  <script src="/globe.js"></script>
-  <script src="/game.js"></script>
-  <script src="/app.js"></script>
+  <script src="arena.js"></script>
+  <script src="globe.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
