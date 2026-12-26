@@ -3,13 +3,12 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
+from sklearn.base import clone
 from sklearn.metrics import f1_score
 from sklearn.model_selection import train_test_split
 
-from airs.model import MODEL_PATH, SEED, build, features, load, save
-from airs.train import TRAIN_FILE
-
-FOREST_SETTINGS = ("n_estimators", "max_depth", "min_samples_split", "min_samples_leaf", "max_features")
+from airs.model import MODEL_PATH, SEED, inputs, load, save, versioned
+from airs.train import FILES, without_repeats
 
 
 def retrain(current, base: pd.DataFrame, new: pd.DataFrame):
@@ -23,19 +22,21 @@ def retrain(current, base: pd.DataFrame, new: pd.DataFrame):
         raise ValueError("New data needs at least 10 normal and 10 attack rows, labelled 0 and 1.")
     learn, check = train_test_split(new, test_size=0.3, stratify=new["label"], random_state=SEED)
     # Rows also present in the training data would make the comparison too easy.
-    known = pd.util.hash_pandas_object(features(pd.concat([base, learn])), index=False)
-    unseen = ~pd.util.hash_pandas_object(features(check), index=False).isin(set(known))
+    known = pd.util.hash_pandas_object(inputs(current, pd.concat([base, learn])), index=False)
+    unseen = ~pd.util.hash_pandas_object(inputs(current, check), index=False).isin(set(known))
     check = check[unseen.to_numpy()]
     if check["label"].nunique() < 2:
         raise ValueError("Too few new connections: most of these rows are already in the training data.")
 
     combined = pd.concat([base, learn], ignore_index=True)
-    forest = current.named_steps["forest"].get_params()
-    candidate = build(**{name: forest[name] for name in FOREST_SETTINGS})
-    candidate.fit(features(combined), combined["label"])
+    candidate = clone(current)  # same version and settings, not yet trained
+    X, y = inputs(current, combined), combined["label"]
+    if "boost" in current.named_steps:  # version 2 learns from each connection once
+        X, y = without_repeats(X, y)
+    candidate.fit(X, y)
 
-    before = f1_score(check["label"], current.predict(features(check)))
-    after = f1_score(check["label"], candidate.predict(features(check)))
+    before = f1_score(check["label"], current.predict(inputs(current, check)))
+    after = f1_score(check["label"], candidate.predict(inputs(current, check)))
     kept = after >= before
     return (candidate if kept else current), before, after, kept
 
@@ -44,15 +45,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new", type=Path, help="CSV file of new labelled connections")
     parser.add_argument("--data", type=Path, default=Path("data"), help="folder with the original training file")
-    parser.add_argument("--model", type=Path, default=MODEL_PATH)
+    parser.add_argument("--version", type=int, choices=[1, 2], default=1, help="which model to update")
     args = parser.parse_args()
+    path = versioned(MODEL_PATH, args.version)
 
     model, before, after, kept = retrain(
-        load(args.model), pd.read_csv(args.data / TRAIN_FILE), pd.read_csv(args.new)
+        load(path), pd.read_csv(args.data / FILES[args.version][0]), pd.read_csv(args.new)
     )
     print(f"F1 on held-back new data: {before:.4f} before, {after:.4f} after")
     if kept:
-        save(model, args.model)
+        save(model, path)
         print("New model saved.")
     else:
         print("The new model was worse, so the current one was kept.")
