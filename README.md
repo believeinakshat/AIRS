@@ -50,6 +50,7 @@ python -m airs.train                                      # choose settings, tra
 python -m airs.detect data/UNSW_NB15_testing-set.csv      # check 1,000 random connections
 python -m airs.dashboard                                  # replay that run at http://127.0.0.1:8050
 python -m airs.retrain new_labelled_traffic.csv           # keeps the new model only if it is as good
+python -m airs.export ../Portfolio/public/airs            # copy the dashboard into a website
 python -m pytest                                          # quick tests, no dataset needed
 ```
 
@@ -62,6 +63,21 @@ python -m pytest                                          # quick tests, no data
 3. **Detection:** connections with an attack confidence of 50% or more raise an alert. Change this with `--threshold`.
 4. **Response:** alerts are written to `reports/alerts.csv`.
 5. **Dashboard:** replays the latest detection run. The Test results screen explains the scores as counts out of 100 and charts the effect of every alert level. Select a connection to see why it was flagged, change the sensitivity to see the trade-off, and reveal which answers were right. **Play mode** starts with three practice connections, then gives you 20 from that run to block or allow. Drag each one into the globe to allow it or throw it away to block it, or use the buttons or keys. Each round sets a goal based on your best result and compares your answers with the model's.
+
+## Project layout
+
+| Path | What it holds |
+|---|---|
+| `airs/model.py` | Both models and the columns they use |
+| `airs/train.py`, `airs/retrain.py` | Choosing settings, training, scoring and updating |
+| `airs/detect.py` | Checking connections and logging simulated blocks |
+| `airs/dashboard.py`, `airs/web/` | The dashboard and Play mode |
+| `airs/export.py` | Copies the dashboard and its saved results into a website |
+| `reports/` | Test results for both versions |
+| `research/` | The original notebooks, unchanged |
+| `tests/` | Quick tests on made-up traffic |
+
+The [playable copy on my portfolio](https://believeinakshat.vercel.app/#project-airs) is made with `airs.export`. Change the files here, then export again.
 
 ## Limits
 

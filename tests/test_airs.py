@@ -11,6 +11,7 @@ import pytest
 
 from airs import dashboard, model as models
 from airs.detect import assess, detect, respond, save_checked, with_addresses
+from airs.export import export
 from airs.retrain import retrain
 from airs.train import importances, score, trade_off, tune, typical_values, without_repeats
 
@@ -152,6 +153,18 @@ def test_dashboard_data(trained, base, tmp_path):
     assert len(data["run"]) == 50 and 0 <= data["run"][0]["confidence"] <= 1
     typical = data["report"]["typical"]["sbytes"]
     assert typical["attack"] > typical["normal"]
+
+
+def test_exported_site_is_complete(tmp_path):
+    results = json.dumps({"1": {"report": {"accuracy": 1}, "run": [{"label": 1}]}, "2": {"report": None, "run": None}})
+    names = export(tmp_path / "site", "/airs/", "/#project", results)
+    assert {path.name for path in (tmp_path / "site").iterdir()} == set(names)
+    page = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
+    assert '<base href="/airs/">' in page and 'href="/#project"' in page and "airs.export adds" not in page
+    assert json.loads((tmp_path / "site" / "data.json").read_text()) == json.loads(results)
+    with pytest.raises(ValueError, match="airs.train"):
+        export(tmp_path / "empty", "/", "/", json.dumps({"1": {"report": None, "run": None}}))
+    assert not (tmp_path / "empty").exists()
 
 
 def test_dashboard_pages():
