@@ -160,6 +160,13 @@ html:not(.in-card) .how { display: none; }
   .in-card .calls button { min-height: 46px; }
   .in-card .arena { padding-block: 10px 14px; } .in-card .globe-spot { margin: 10px 58px; } .in-card #g-live { min-height: 0; } .in-card #g-live #g-say { min-height: 24px; margin: 4px 0; font-size: 17px; }
 }
+@media (max-width: 860px) and (max-height: 560px) {
+  .in-card .band { padding-block: 6px; } .in-card .globe-spot { margin-block: 4px; }
+  .in-card .arena { padding-block: 8px 10px; } .in-card .arena h2 { font-size: 23px; } .in-card .arena p { margin: 2px 0 8px; font-size: 15px; line-height: 1.4; }
+}
+@media (max-width: 860px) and (max-height: 500px) {
+  .in-card #g-goal { display: none; } .in-card .arena button { min-height: 44px; }
+}
 
 /* The "believe in Akshat" logo: a button back to the portfolio beside the AIRS name, and faint inside the globe */
 .globe-spot { z-index: 1; } /* keeps the logo above the globe on phones, where the order changes */
