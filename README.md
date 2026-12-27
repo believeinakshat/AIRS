@@ -6,6 +6,8 @@ Detects network attacks with a machine learning model trained on the UNSW-NB15 d
 
 Related paper: [Automated Incident Response System for Cybersecurity Threat Mitigation](https://doi.org/10.1007/978-3-032-06694-7_50) (Springer, ICT4SD 2025).
 
+The idea, the steps, the colours and the tools: [how it was made](docs/how-it-was-made.md).
+
 ## Results
 
 Each version is scored once on a file it did not learn from. The two versions use different files, so **the rows below cannot be compared with each other**.
