@@ -46,7 +46,6 @@ Always dark, with cut corners, like the screens in a sci-fi game. Font: Rajdhani
 - **Model:** Python, scikit-learn, imbalanced-learn (SMOTE), Optuna, pandas, NumPy
 - **Page and game:** HTML, CSS, JavaScript
 - **Tests:** pytest
-- **AI assistant:** Claude Code
 
 ## Skills it took
 
